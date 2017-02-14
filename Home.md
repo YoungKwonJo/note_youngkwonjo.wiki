@@ -24,7 +24,7 @@ export default React.createClass({
 })
 ```
 
-* Link
+* Link/CSS
 ```
 import { Link } from 'react-router'
 :
@@ -32,12 +32,9 @@ import { Link } from 'react-router'
 :
 {this.props.children}
 
-```
-
-* CSS
-```
+// case : activeClassName
 <li><Link to="/about" activeClassName="active">About</Link></li>
-// style.css
+// index.css
 .active {
   color: green;
 }
@@ -49,6 +46,49 @@ import { Link } from 'react-router'
         <h2>{this.props.params.repoName}</h2>
 // index.js
       <Route path="/repos/:userName/:repoName" component={Repo}/>
-// Repos.js
+// modules/Repos.js
     <li><Link to="/repos/reactjs/react-router">React Router</Link></li>
 ```
+
+* Index Routes
+```
+import { Router, Route, hashHistory, IndexRoute } from 'react-router'
+:
+      <IndexRoute component={Home}/>
+:
+```
+* Index Links
+```
+import { IndexLink } from 'react-router'
+:
+<li><IndexLink to="/" activeClassName="active">Home</IndexLink></li>
+```
+* Cleaned URL
+```
+import { Router, Route, browserHistory, IndexRoute } from 'react-router'
+:
+  <Router history={browserHistory}>
+// package.json
+    "start": "webpack-dev-server --inline --content-base . --history-api-fallback"
+//index.html
+<link rel="stylesheet" href="/index.css">
+<script src="/bundle.js"></script>
+```
+* Prouductionish-server
+```
+// package.json
+"scripts": {
+  "start": "if-env NODE_ENV=production && npm run start:prod || npm run start:dev",
+  "start:dev": "webpack-dev-server --inline --content-base . --history-api-fallback",
+  "start:prod": "webpack && node server.js"
+},
+// webpack.config.js
+  output: {
+    path: 'public',
+    filename: 'bundle.js',
+    publicPath: '/'
+  },
+:
+:
+```
+* ref : https://github.com/reactjs/react-router-tutorial/tree/master/lessons/14-whats-next
